@@ -10,7 +10,7 @@ These are configurations which I choose not to use, but still wish to keep aroun
 
 * Core
 
-** Garbage Collection 
+** Garbage collection 
 Emacs has a ridiculously low garbage collection threshold.
 The default value of ~gc-cons-threshold~ is 800 000 bytes, which amounts to less than 1 MB.
 While garbage collection is not automatically performed once the thresholds, given by ~gc-cons-percentage~ or ~gc-cons-threshold~, are reached, it may happen at any moment.
@@ -193,7 +193,7 @@ Custom functions:
         personal-quote-list))
 #+end_src
 
-** Package Management
+** Package management
 *** Instalation
 Setting up package and archives
 #+begin_src emacs-lisp
@@ -250,7 +250,7 @@ Configuration for the ~use-package~ package, which allows to manage several pack
 
 * Interface
 
-** Splash Screen
+** Splash screen
 Configurations for the ~dashboard~ package, which replaces the splash screen with a configurable dashboard ([[https://github.com/emacs-dashboard/emacs-dashboard][Github]]):
 #+begin_src emacs-lisp
 (use-package dashboard
@@ -292,7 +292,7 @@ Configurations for the ~dashboard~ package, which replaces the splash screen wit
   (dashboard-setup-startup-hook))
 #+end_src
 
-** Windows and Frames
+** Windows and frames
 Configurations for the ~zoom~ package, which automatically resizes windows according to a given ratio, giving greater focus on the currently focused window ([[https://github.com/cyrus-and/zoom][Github]]):
 #+begin_src emacs-lisp
 (use-package zoom
@@ -321,7 +321,7 @@ Configurations for the ~circadian~ package, which enables automatic theme switch
   (circadian-setup))
 #+end_src
 
-** Focus Enhancing and Distraction Avoiding
+** Focus enhancing and distraction avoiding
 Configurations for the ~dimmer~ package, which automatically dims all but the currently focused window ([[https://github.com/gonewest818/dimmer.el][Github]]):
 #+begin_src emacs-lisp
 (use-package dimmer
@@ -347,7 +347,7 @@ Configurations for the ~helpful~ package, which enhances standard help functions
 
 * Editing
 
-** Spell Checking
+** Spell checking
 For spell checking, I use ~flyspell~ and ~aspell~.
 However, ~flyspell~ didn't work out of the box, due to Flatpak's containment environment.
 I installed Emacs via Snap instead and it worked.
@@ -406,7 +406,7 @@ Configuration for the ~guess-language~ package, which automatically detects the 
 Note that ~guess-language~ inspects a paragraph in order to detect language.
 Hence, the texts in different languages must have at least a empty line between them.
 
-** Text Highlight
+** Text highlight
 Configurations for the ~rainbow-mode~ package, which sets the background colour of strings to match the string's colour name ([[https://github.com/emacsmirror/rainbow-mode][Github]]):
 #+begin_src emacs-lisp
 (use-package rainbow-mode
@@ -430,7 +430,7 @@ Configurations for the ~highlight-indent-guides~ package, which shown indentatio
   (setq highlight-indent-guides-method 'character))
 #+end_src
 
-** Auto Completion
+** Auto completion
 Configurations for the ~company~ package, which provides autocompletion tooltips ([[https://github.com/company-mode/company-mode][Github]] [[http://company-mode.github.io/][webpage]]):
 #+begin_src emacs-lisp
 (use-package company
@@ -441,7 +441,7 @@ Configurations for the ~company~ package, which provides autocompletion tooltips
   (add-hook 'after-init-hook 'global-company-mode))
 #+end_src
 
-** Text Folding
+** Text folding
 Configurations for the ~origami~ package, which allows code blocks to be folded ([[https://github.com/gregsexton/origami.el][Github]]):
 #+begin_src emacs-lisp
 (use-package origami
@@ -458,10 +458,26 @@ Configurations for the ~brainfuck-mode~ package, which provides Brainfuck keywor
 (use-package brainfuck-mode)
 #+end_src
 
+** FreeST
+Configurations for the ~freest-mode~ package, which provides FreeST keyword highlighting ([[https://github.com/freest-lang/freest-mode][Github]]):
+#+begin_src emacs-lisp
+(add-to-list 'load-path (expand-file-name "packages/freest-mode" user-emacs-directory))
+
+(use-package freest-mode
+  :load-path "~/.emacs.d/packages/freest-mode"
+  :mode (("\\.fst\\'" . freest-mode)))
+#+end_src
+
 ** Haskell
 Configurations for the ~haskell-mode~ package, which provides Haskell keyword highlighting ([[https://github.com/haskell/haskell-mode][Github]]):
 #+begin_src emacs-lisp
 (use-package haskell-mode)
+#+end_src
+
+** Latex
+#+begin_src emacs-lisp
+;; show whitespaces as dots
+;; (add-hook 'latex-mode-hook 'whitespace-mode)
 #+end_src
 
 ** Markdown
@@ -475,26 +491,10 @@ Configurations for the ~markdown-mode~ package, which provides markdown keyword 
   :init (setq markdown-command "pandoc"))
 #+end_src
 
-** Latex
-#+begin_src emacs-lisp
-;; show whitespaces as dots
-;; (add-hook 'latex-mode-hook 'whitespace-mode)
-#+end_src
-
 ** Prolog
 Automatically start ~prolog-mode~ when opening ~.pl~ files.
 #+begin_src emacs-lisp
 (add-to-list 'auto-mode-alist '("\\.pl\\'" . prolog-mode))
-#+end_src
-
-** FreeST
-Configurations for the ~freest-mode~ package, which provides FreeST keyword highlighting ([[https://github.com/freest-lang/freest-mode][Github]]):
-#+begin_src emacs-lisp
-(add-to-list 'load-path (expand-file-name "packages/freest-mode" user-emacs-directory))
-
-(use-package freest-mode
-  :load-path "~/.emacs.d/packages/freest-mode"
-  :mode (("\\.fst\\'" . freest-mode)))
 #+end_src
 
 * Miscellaneous
