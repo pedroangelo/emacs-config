@@ -221,20 +221,20 @@ Hence, ensure it is either already installed, or install it.
 
 Configuration for the ~use-package~ package, which allows to manage several packages more easily by isolating the configurations in a tidy way ([[https://github.com/jwiegley/use-package][Github]]):
 #+begin_src emacs-lisp
-(eval-when-compile
-  ;; Following line is not needed if use-package.el is in ~/.emacs.d
-  (require 'use-package))
+  (eval-when-compile
+    ;; Following line is not needed if use-package.el is in ~/.emacs.d
+    (require 'use-package))
 
-;; automatically install packages not present already
-(require 'use-package-ensure)
-(setq use-package-always-ensure t)
+  ;; automatically install packages not present already
+  (require 'use-package-ensure)
+  (setq use-package-always-ensure t)
 
-;; ;; automatically update outdated packages
-;; (use-package auto-package-update
-;;   :config
-;;   (setq auto-package-update-delete-old-versions t)
-;;   (setq auto-package-update-hide-results t)
-;;   (auto-package-update-maybe))
+  ;; automatically update outdated packages
+  (use-package auto-package-update
+    :config
+    (setq auto-package-update-delete-old-versions t)
+    (setq auto-package-update-hide-results t)
+    (auto-package-update-maybe))
 #+end_src
 
 *** Libraries
@@ -410,7 +410,7 @@ Hence, the texts in different languages must have at least a empty line between 
 Configurations for the ~rainbow-mode~ package, which sets the background colour of strings to match the string's colour name ([[https://github.com/emacsmirror/rainbow-mode][Github]]):
 #+begin_src emacs-lisp
 (use-package rainbow-mode
-  :hook (emacs-lisp-mode text-mode lisp-mode))
+  :hook (emacs-lisp-mode text-mode lisp-mode latex-mode))
 #+end_src
 
 ** Indentation
