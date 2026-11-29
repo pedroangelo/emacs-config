@@ -346,12 +346,11 @@ Configurations for the ~helpful~ package, which enhances standard help functions
 #+end_src
 
 Some useful commands I regularly use:
-| Command        | Function name                | Explanation                                                   |
-|----------------+------------------------------+---------------------------------------------------------------|
-| ~C-c C-x \~    | ~org-toggle-pretty-entities~ | display latex commands and HTML entities as UTF-8 characters. |
-|                | ~org-display-inline-images~  | display inline images                                         |
-|                | ~org-toggle-inline-images~   | toggle the display of inline images                           |
-| ~C-c C-x C-l~  |                              | toggle the display of latex formulas                          |
+| Command       | Function name                | Explanation                                                   |
+|---------------+------------------------------+---------------------------------------------------------------|
+| ~C-c C-x \~   | ~org-toggle-pretty-entities~ | display LaTeX commands and HTML entities as UTF-8 characters. |
+| ~C-c C-x C-v~ | ~org-toggle-inline-images~   | toggle the display of inline images                           |
+| ~C-c C-x C-l~ | ~org-latex-preview~          | toggle the preview of LaTeX fragments                         |
 
 * Editing
 
