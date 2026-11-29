@@ -333,7 +333,7 @@ Configurations for the ~dimmer~ package, which automatically dims all but the cu
   (setq dimmer-fraction 0.35))
 #+end_src
 
-** Help
+** Help and useful commands
 Configurations for the ~helpful~ package, which enhances standard help functions ([[https://github.com/Wilfred/helpful][Github]]):
 #+begin_src emacs-lisp
 (use-package helpful
@@ -344,6 +344,14 @@ Configurations for the ~helpful~ package, which enhances standard help functions
   (global-set-key (kbd "C-h x") #'helpful-command)
   (global-set-key (kbd "C-c C-d") #'helpful-at-point))
 #+end_src
+
+Some useful commands I regularly use:
+| Command        | Function name                | Explanation                                                   |
+|----------------+------------------------------+---------------------------------------------------------------|
+| ~C-c C-x \~    | ~org-toggle-pretty-entities~ | display latex commands and HTML entities as UTF-8 characters. |
+|                | ~org-display-inline-images~  | display inline images                                         |
+|                | ~org-toggle-inline-images~   | toggle the display of inline images                           |
+| ~C-c C-x C-l~  |                              | toggle the display of latex formulas                          |
 
 * Editing
 
