@@ -5,6 +5,9 @@
 List of tasks to improve my personal emacs configuration
 
 * TODO Tasks:
+- Improve configuration, check:
+  - https://github.com/patrickt/emacs/
+  - https://batsov.com/articles/2024/02/27/m-x-reloaded-the-second-golden-age-of-emacs/#fn:1
 - IDE like features, sticky header:
   - https://github.com/joaotavora/breadcrumb
   - https://github.com/alphapapa/topsy.el
