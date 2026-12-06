@@ -5,50 +5,53 @@
 List of tasks to improve my personal emacs configuration
 
 * TODO Tasks:
+- Start using tabs, improve look:
+  + https://andreyor.st/posts/2020-05-10-making-emacs-tabs-look-like-in-atom/
 - Improve configuration, check:
-  - https://github.com/patrickt/emacs/
-  - https://batsov.com/articles/2024/02/27/m-x-reloaded-the-second-golden-age-of-emacs/#fn:1
+  + https://github.com/patrickt/emacs/
+  + https://batsov.com/articles/2024/02/27/m-x-reloaded-the-second-golden-age-of-emacs/#fn:1
+  + https://gitlab.com/andreyorst/dotfiles/blob/740d346088ce5a51804724659a895d13ed574f81/.config/emacs/README.org#line-numbers
 - IDE like features, sticky header:
-  - https://github.com/joaotavora/breadcrumb
-  - https://github.com/alphapapa/topsy.el
-  - https://github.com/JasZhe/window-stool
+  + https://github.com/joaotavora/breadcrumb
+  + https://github.com/alphapapa/topsy.el
+  + https://github.com/JasZhe/window-stool
 - org mode html export with custom themes
-  - readthedocs
+  + readthedocs
 - latex preview
-  - install latex-preview-pane to show latex window
-  - work with zoom package
+  + install latex-preview-pane to show latex window
+  + work with zoom package
 - add table of contents to README:
-  - link to headings with [[*Core][Core]]
+  + link to headings with [[*Core][Core]]
 - grip mode https://github.com/seagle0128/grip-mode
 - synonyms
 - deleting rectangles with
 - allow backups and autosaves of files with long names:
-  - https://www.reddit.com/r/emacs/comments/t07e7e/file_name_too_long_error/
+  + https://www.reddit.com/r/emacs/comments/t07e7e/file_name_too_long_error/
 - Add M-x all-the-icons-install-fonts for new instalations
 - On README.org, "some useful commands that I don't use but like to keep commented, so I don't forget"
 - https://github.com/yilkalargaw/org-auto-tangle
 - save all temporary files in a single folder, check package [[https://github.com/emacscollective/no-littering]]
-  - https://emacs.stackexchange.com/questions/33/put-all-backups-into-one-backup-folder
+  + https://emacs.stackexchange.com/questions/33/put-all-backups-into-one-backup-folder
 - in latex mode, show whitespace as small dot
 - check warnings:
-  - when installing helpful
+  + when installing helpful
 - install packages:
-  - org mode
-  - lsp
-  - focus
-  - siege-mode
+  + org mode
+  + lsp
+  + focus
+  + siege-mode
 - write proper README
 - dashboard:
-  - clip maximum footnote size to appear in the screen: smart clipping at whitespace; remove last newline entry
-  - improve navigator button (reload configs)
-  - add option to reload last session
-  - display key-bind tool-tip
+  + clip maximum footnote size to appear in the screen: smart clipping at whitespace; remove last newline entry
+  + improve navigator button (reload configs)
+  + add option to reload last session
+  + display key-bind tool-tip
 - format files to include beginning and ending emacs standard text
 - automatic package installation:
-  - remove auto-package-installer, simply install use-package in case it is not installed
-  - find a better way to install package installer (use-pacakge)
-  - explore straight.el
-  - use :pin from use-package to choose which repository to install packages
+  + remove auto-package-installer, simply install use-package in case it is not installed
+  + find a better way to install package installer (use-pacakge)
+  + explore straight.el
+  + use :pin from use-package to choose which repository to install packages
 - save previous session so it's easier and faster to proceed work
 
 * Resources

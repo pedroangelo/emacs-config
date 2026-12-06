@@ -8,9 +8,7 @@ Notice that this file serves as my emacs configuration file, but also as a sort 
 Hence, you'll see many commented pieces of code.
 These are configurations which I choose not to use, but still wish to keep around.
 
-* Core
-
-** Garbage collection 
+* Memory management
 Emacs has a ridiculously low garbage collection threshold.
 The default value of ~gc-cons-threshold~ is 800 000 bytes, which amounts to less than 1 MB.
 While garbage collection is not automatically performed once the thresholds, given by ~gc-cons-percentage~ or ~gc-cons-threshold~, are reached, it may happen at any moment.
@@ -25,7 +23,7 @@ To fix these issues, increase the threshold and also force garbage collection wh
 (run-with-idle-timer 4 t (lambda () (garbage-collect)))
 #+end_src
 
-** Backups
+* File management and backups
 The standard Emacs configuration clutters the filesystem with extra files, leaving backups, autosaves and lockfiles everywhere.
 I prefer to keep my filesystem more tidy, hence I neatly store backups and autosaves in a single location.
 I also disable lockfiles: there's no need for them since there's only one user at a time.
@@ -56,8 +54,7 @@ I also disable lockfiles: there's no need for them since there's only one user a
   (setq create-lockfiles nil)
 #+end_src
 
-** Configurations
-
+* Global configurations
 Set global configuration variables:
 #+begin_src emacs-lisp
   ;; display both current line and collumn numbers for pointer
@@ -141,7 +138,7 @@ Customise key bindings:
   (global-unset-key (kbd "C-x C-z")))
 #+end_src
 
-** Utilities
+* Custom utilities
 Custom functions:
 #+begin_src emacs-lisp
 (defun file-to-string (file)
@@ -192,9 +189,9 @@ Custom functions:
           (string-adjust-width quote (truncate (* (window-width) 0.95))))
         personal-quote-list))
 #+end_src
-
-** Package management
-*** Instalation
+p
+* Package management
+** Instalation
 Setting up package and archives
 #+begin_src emacs-lisp
 (require 'package)
@@ -217,8 +214,7 @@ Hence, ensure it is either already installed, or install it.
   (package-install 'use-package))
 #+end_src
 
-*** use-package
-
+** use-package
 Configuration for the ~use-package~ package, which allows to manage several packages more easily by isolating the configurations in a tidy way ([[https://github.com/jwiegley/use-package][Github]]):
 #+begin_src emacs-lisp
   (eval-when-compile
@@ -237,7 +233,7 @@ Configuration for the ~use-package~ package, which allows to manage several pack
     (auto-package-update-maybe))
 #+end_src
 
-*** Libraries
+** Libraries
 #+begin_src emacs-lisp
 (use-package dash
   :pin gnu)
