@@ -8,6 +8,9 @@ Notice that this file serves as my emacs configuration file, but also as a sort 
 Hence, you'll see many commented pieces of code.
 These are configurations which I choose not to use, but still wish to keep around.
 
+Quick links:
+- For useful keybinds and commands, [[#key-bindings][click here]].
+
 * Memory management
 Emacs has a ridiculously low garbage collection threshold.
 The default value of ~gc-cons-threshold~ is 800 000 bytes, which amounts to less than 1 MB.
@@ -346,7 +349,19 @@ Configurations for the ~dimmer~ package, which automatically dims all but the cu
   (setq dimmer-fraction 0.35))
 #+end_src
 
-** Help and useful commands
+** Keybindings and commands
+:PROPERTIES:
+:CUSTOM_ID: key-bindings
+:END:
+Some useful commands I regularly use:
+| Key           | Command                      | Description                                                   |
+|---------------+------------------------------+---------------------------------------------------------------|
+| ~C-c C-x \~   | ~org-toggle-pretty-entities~ | display LaTeX commands and HTML entities as UTF-8 characters. |
+| ~C-c C-x C-v~ | ~org-toggle-inline-images~   | toggle the display of inline images                           |
+| ~C-c C-x C-l~ | ~org-latex-preview~          | toggle the preview of LaTeX fragments                         |
+| ~C-c C-o~     | ~org-open-at-point~          | follow hyperlink at point                                     |
+
+** Help
 Configurations for the ~helpful~ package, which enhances standard help functions ([[https://github.com/Wilfred/helpful][Github]]):
 #+begin_src emacs-lisp
 (use-package helpful
@@ -357,13 +372,6 @@ Configurations for the ~helpful~ package, which enhances standard help functions
   (global-set-key (kbd "C-h x") #'helpful-command)
   (global-set-key (kbd "C-c C-d") #'helpful-at-point))
 #+end_src
-
-Some useful commands I regularly use:
-| Command       | Function name                | Explanation                                                   |
-|---------------+------------------------------+---------------------------------------------------------------|
-| ~C-c C-x \~   | ~org-toggle-pretty-entities~ | display LaTeX commands and HTML entities as UTF-8 characters. |
-| ~C-c C-x C-v~ | ~org-toggle-inline-images~   | toggle the display of inline images                           |
-| ~C-c C-x C-l~ | ~org-latex-preview~          | toggle the preview of LaTeX fragments                         |
 
 * Editing
 
