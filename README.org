@@ -9,7 +9,7 @@ Hence, you'll see many commented pieces of code.
 These are configurations which I choose not to use, but still wish to keep around.
 
 Quick links:
-- For useful keybinds and commands, [[#key-bindings][click here]].
+- For useful keybindings and commands, [[#key-bindings-and-commands][click here]].
 
 * Memory management
 Emacs has a ridiculously low garbage collection threshold.
@@ -349,9 +349,9 @@ Configurations for the ~dimmer~ package, which automatically dims all but the cu
   (setq dimmer-fraction 0.35))
 #+end_src
 
-** Keybindings and commands
+** Key-bindings and commands
 :PROPERTIES:
-:CUSTOM_ID: key-bindings
+:CUSTOM_ID: key-bindings-and-commands
 :END:
 Some useful commands I regularly use:
 | Key           | Command                      | Description                                                   |
