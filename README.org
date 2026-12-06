@@ -286,6 +286,22 @@ Configurations for the ~zoom~ package, which automatically resizes windows accor
   (custom-set-variables '(zoom-size '(0.618 . 0.618))))
 #+end_src
 
+Display tabs similar to any editor, only in programming or text buffers:
+#+begin_src emacs-lisp
+  ;; (use-package tab-line
+  ;;   :ensure nil
+  ;;   :hook ((prog-mode text-mode) . tab-line-mode)
+  ;;   :custom
+  ;;   ;; shorten long buffer names in tabs
+  ;;   (tab-line-tab-name-function #'tab-line-tab-name-truncated-buffer)
+  ;;   (tab-line-tab-name-truncated-max 20)
+  ;;   ;; hide the close (x) and new tab (+) buttons
+  ;;   (tab-line-close-button-show nil)
+  ;;   (tab-line-new-button-show nil)
+  ;;   ;; no separator between tabs
+  ;;   (tab-line-separator ""))
+#+end_src
+
 ** Themes
 Configurations for the ~solarized-theme~ package, which enables automatic theme switching according to time of day ([[https://github.com/bbatsov/solarized-emacs][Github]]):
 #+begin_src emacs-lisp
