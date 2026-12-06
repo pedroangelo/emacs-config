@@ -57,15 +57,8 @@ I also disable lockfiles: there's no need for them since there's only one user a
 * Global configurations
 Set global configuration variables:
 #+begin_src emacs-lisp
-  ;; display both current line and collumn numbers for pointer
-  (setq column-number-mode t)
-  (setq line-number-mode t)
-
   ;; display box cursor
   (setq-default cursor-type 'box)
-
-  ;; ;; display line numbers relative to current cursor line
-  ;; (setq display-line-numbers-type 'relative)
 
   ;; use spaces for indentation instead of tabs
   (setq-default indent-tabs-mode nil)
@@ -109,19 +102,11 @@ Enable / disable modes:
 ;; update buffer when file changes on disk
 (global-auto-revert-mode 1)
 
-;; display line numbers
-(global-display-line-numbers-mode t)
-
 ;; highlight current line
 (global-hl-line-mode t)
 
 ;; ;; wrap text at words (treats as having a newline at the end)
 ;; (global-visual-line-mode t)
-
-;; do not display menu bar, tool bar and scroll bar
-(menu-bar-mode -1)
-(tool-bar-mode -1)
-(scroll-bar-mode -1)
 
 ;; remember and restore the last cursor location of opened files
 (save-place-mode 1)
@@ -315,6 +300,38 @@ Configurations for the ~circadian~ package, which enables automatic theme switch
                            (:sunset . solarized-dark)
                            ("20:00" . solarized-dark)))
   (circadian-setup))
+#+end_src
+
+** Display information
+In my opinion, Emacs' greatest advantage is that it allows the user to access the full functionalities of the editor, without moving the hands out of the keyboard.
+Therefore, I feel no need to use the mouse, so let's remove the menu bar, tool bar and scroll bar:
+#+begin_src emacs-lisp
+  ;; do not display menu bar, tool bar and scroll bar
+  (menu-bar-mode -1)
+  (tool-bar-mode -1)
+  (scroll-bar-mode -1)
+#+end_src
+
+Display relative line numbers in programming and text buffers, with a fixed-width gutter so the text doesn't shift during scrolling:
+#+begin_src emacs-lisp
+  (use-package display-line-numbers
+    :ensure nil
+    :hook 
+    ;; ;; display line numbers in every mode
+    ;; (global-display-line-numbers-mode t)
+    ;; display line numbers in programming and text buffers
+    ((prog-mode text-mode conf-mode) . display-line-numbers-mode)
+    :custom
+    ;; display line numbers relative to current cursor line
+    (display-line-numbers-type 'relative)
+    ;; never shrink the gutter once it has grown
+    (display-line-numbers-grow-only t)
+    ;; reserve gutter width for the largest line number when the file opens
+    (display-line-numbers-width-start t))
+
+  ;; display both current line and collumn numbers in the mode line
+  (column-number-mode 1)
+  (line-number-mode 1)
 #+end_src
 
 ** Focus enhancing and distraction avoiding
