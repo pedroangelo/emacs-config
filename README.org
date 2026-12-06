@@ -376,9 +376,7 @@ Some useful commands I regularly use:
 | ~C-c C-x C-v~ | ~org-toggle-inline-images~   | toggle the display of inline images                           |
 | ~C-c C-x C-l~ | ~org-latex-preview~          | toggle the preview of LaTeX fragments                         |
 | ~C-c C-o~     | ~org-open-at-point~          | follow hyperlink at point                                     |
-| ~C-x t 0~     | ~tab-close~                  | close current tab                                             |
-| ~C-x t 2~     | ~tab-new~                    | open new tab (same buffer)                                    |
-| ~C-x t RET~   | ~tab-switch~                 | switch tab                                                    |
+|---------------+------------------------------+---------------------------------------------------------------|
 
 ** Help
 Configurations for the ~helpful~ package, which enhances standard help functions ([[https://github.com/Wilfred/helpful][Github]]):
